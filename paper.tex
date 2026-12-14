@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[scaled=.91]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{pale}{HTML}{EBF5F3}
+\definecolor{muted}{HTML}{486276}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Amos Poznanski},pdftitle={Order transfer for Williamson methods on Lie groups}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\footnotesize NUMERICAL ANALYSIS\quad /\quad GEOMETRIC INTEGRATION}
+\fancyhead[R]{\sffamily\color{muted}\footnotesize PREPRINT\quad 14 DEC 2026}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyfoot[L]{\sffamily\color{muted}\footnotesize Order transfer for Williamson methods}
+\fancyfoot[R]{\sffamily\color{teal}\bfseries\footnotesize \thepage\quad /\quad 11}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{s#1}\noindent{\sffamily\bfseries\color{teal}\small #1}\par\vspace{2pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\color{teal}\bfseries #1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\vspace{3pt}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\done}{\hfill\ensuremath{\square}}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{teal}\footnotesize #1}\par}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The result}{start}
+{\raggedright\fontsize{23}{26}\selectfont\bfseries Order transfer for Williamson methods\\on Lie groups\par}
+{\large\color{teal}A path-space proof and three seventh-order identities\par}
+\vspace{4pt}
+{\normalsize\bfseries Amos Poznanski\par}
+\textbf{Abstract.} We give a proof that the exponential version of the Williamson two-register recurrence preserves every classical order. The key is to represent a group element by the endpoint of an auxiliary path. In logarithmic derivative coordinates a straight line projects to a group exponential, and the transported direction stays constant along that line. A second argument uses an identity for swapping the last two letters of chronological iterated integrals. It implies all three extra tests in a recent conditional order-seven criterion. Lean checks the local theorem in real unital Banach algebras and global convergence in finite dimensions under ambient smoothness hypotheses.
+
+\sub{Question and conventions}
+Fix a finite list of real numbers $(U_i,V_i)_{i=1}^{s}$, with initial carry zero. The classical method, for a smooth autonomous vector field $f$ on a vector space, is
+\begin{equation}
+ D_0=0,\quad D_i=U_iD_{i-1}+hf(r_{i-1}),\qquad r_i=r_{i-1}+V_iD_i .
+\end{equation}
+Let $G$ be a finite-dimensional real Lie group with Lie algebra $\g$. In matrix notation the equation is $\dot Y=F(Y)Y$, with $F$ smooth and $\g$-valued. Intrinsically this means right translation of $F(Y)$ to $Y$. The corresponding group step is
+\begin{equation}
+ Z_0=0,\quad Z_i=U_iZ_{i-1}+hF(Y_{i-1}),\qquad
+ Y_i=\exp(V_iZ_i)Y_{i-1}.
+\end{equation}
+The last factor applied is on the left. The output is $Y_s$. This is Bazavov's convention [1, (4.18)--(4.19)]. Classical order means local defect $O(h^{p+1})$ for smooth autonomous systems in every finite dimension.
+\panel{\textbf{Theorem 1 (intrinsic formulation).} If (1) has classical order at least $p$, for any positive integer $p$, then (2) has local defect $O(h^{p+1})$ in a chart at the initial point. Under the usual smoothness and compact-trajectory assumptions, its global error on a fixed time interval is $O(h^p)$.}
+No positivity, division by stage coefficients, invertibility of a tableau, or distinctness of stage times is required. The claim concerns exact exponentials. It gives no existence, stability, cost or error-constant guarantee for a particular coefficient list.
+
+\sub{Prior work and reading guide}
+Bazavov posed the transfer question in [1]. See [2] for the classical structure, [3] for an order-three result and [4] for a proposed proof through order six with a conditional seventh-order extension. The present argument bypasses the need to enumerate conditions at each order.
+\par
+Pages 2--3 contain the complete path argument. Page 4 derives the three tests without any assumption about the completeness of a list of Lie order conditions. Pages 5--6 give a separate algebraic derivation. Page 7 covers experiments. Pages 8--11 detail formal scope, adversarial checks and prior work. Independent review is pending.
+
+\topic{02 / PROOF}{A straight line that projects to an exponential}
+Fix the initial point $Y_0$. Introduce an auxiliary variable $\lambda\in[0,1]$, independent of the physical time. Work in the Banach space $E=C([0,1],\g)$ with the supremum norm. For $r\in E$ near zero let $g_r$ solve
+\[
+  \partial_\lambda g_r(\lambda)=g_r(\lambda)r(\lambda),
+  \qquad g_r(0)=e .
+\]
+Here $g_r r$ denotes left translation of $r$ to $g_r$. Define the endpoint map and the linear map on directions
+\begin{equation}
+ \pi(r)=g_r(1)Y_0,\qquad
+ (L_r z)(\lambda)=\Ad_{g_r(\lambda)^{-1}}z,\qquad z\in\g.
+\end{equation}
+In particular $\pi(0)=Y_0$. Distinct paths may share an endpoint. This is the parallel transport map of [5--7], restricted to continuous inputs and followed by right translation.
+
+\sub{Smooth dependence}
+For completeness, choose a chart about $e$ taking $e$ to zero. The path equation in this chart has the form $q'=B(q)r$ for a smooth matrix function $B$. On the Banach space of $C^1$ paths with $q(0)=0$ the map
+\[
+ (q,r)\longmapsto q'-B(q)r
+\]
+is smooth into the space of continuous paths. Indeed, the pointwise derivatives of $B$ give the successive derivatives, with uniform Taylor bounds on a smaller chart ball. Its partial derivative in $q$ at $(0,0)$ is differentiation, with bounded inverse $u\mapsto\int_0^\lambda u(a)\,\dd a$. The Banach implicit function theorem gives a smooth solution map near zero. Restricting the ball keeps the paths within the chart. Thus $\pi$ and $(r,z)\mapsto L_r z$ are smooth.
+
+\sub{The two identities}
+For $v\in\R$ and $z\in\g$ with the construction local, set $\widetilde g(\lambda)=\exp(\lambda v z)g_r(\lambda)$. Its left logarithmic derivative is
+\[
+  \widetilde g^{-1}\partial_\lambda\widetilde g
+     = r + v\Ad_{g_r^{-1}}z = r+v L_rz .
+\]
+This follows from the product rule for the left logarithmic derivative. In matrices it follows by multiplying out the derivative. The initial value is $e$, so uniqueness identifies $\widetilde g=g_{r+vL_rz}$. Evaluation at one gives the first identity below. The second follows since $\Ad_{\exp(-\lambda v z)}z=z$.
+\panel{\begin{equation}
+ \pi(r+vL_rz)=\exp(vz)\pi(r),\qquad L_{r+vL_rz}z=L_rz .
+\end{equation}}
+The second equality holds for the direction just taken. Other directions can change. That one equality is enough because Williamson carries precisely that direction into the next stage. Differentiating the first identity at $v=0$ gives $\dd\pi_r(L_rz)=z\pi(r)$ in matrix notation.
+
+\topic{03 / PROOF}{Transferring classical accuracy}
+Define a smooth vector field on a neighborhood of $0$ in $E$ by
+\[
+                   f(r)=L_r F(\pi(r)).
+\]
+The exact solution of $\dot r=f(r)$ starting at zero projects under $\pi$ to the exact solution starting at $Y_0$. This follows from the last derivative formula on page 2 and local uniqueness. The auxiliary path is used only in the proof.
+
+\sub{Exact correspondence of all stages}
+Run (1) on this field with $r_0=0$. We claim for every stage including zero that
+\begin{equation}
+                 \pi(r_i)=Y_i,\qquad D_i=L_{r_i}Z_i.
+\end{equation}
+Both equalities hold initially. If they hold at $i-1$, linearity gives
+\[
+ D_i=U_iL_{r_{i-1}}Z_{i-1}+hL_{r_{i-1}}F(Y_{i-1})
+     =L_{r_{i-1}}Z_i .
+\]
+Apply both parts of (4) with $r=r_{i-1}$, $v=V_i$, $z=Z_i$. This proves (5). For a fixed finite list every stage is in the local domain when $h$ is sufficiently small, by continuity at $h=0$. The equalities are exact at those step sizes.
+
+\sub{Why classical order applies on a Banach space}
+Here is a finite-dimensional reduction. For the one step from zero, all exact solution, stage position and carry curves are smooth in the real step variable near zero. Let $H\subset E$ be the span of their derivatives at zero through degree $p$, including their values. This span is finite dimensional. A bounded linear projection $P:E\to H$ exists by extending the coordinate functionals on $H$ using Hahn--Banach.
+\par
+Use the field $P f|_H$ on $H$. Its exact solution has the same derivatives through degree $p$ as the original one. Induct on the derivative order by differentiating the ODE. At each order the projected derivative equals $P$ applied to the original derivative and lies unchanged in $H$. For the discrete curves, induct on stages. The Taylor coefficients of the new carry agree because the preceding jets agree, $h$ multiplies the field, and $P$ fixes the original carry jets. The position update is linear. Therefore the exact and numerical jets in $E$ agree through degree $p$ by classical accuracy on $H$. Taylor's theorem gives $\|r_s-r(h)\|=O(|h|^{p+1})$.
+
+\sub{Conclusion}
+The smooth endpoint map is locally Lipschitz in coordinates. By (5) the projected defect has the same bound. On a compact solution segment the local estimates are uniform by smooth dependence on $Y_0$. With a smooth Riemannian metric the step map has derivative norm at most $1+C|h|$ locally, since the zero step is the identity. Iterating the resulting error inequality on a compact neighborhood gives the stated global order. This proves Theorem 1.\done
+\topic{04 / APPLICATION}{The three tests at weight seven}
+Write $w_0=0$, $w_i=U_iw_{i-1}+e_i^\top$, $\gamma_i=V_iw_i$ for rows, and let the classical tableau have rows $A_{i,:}=\sum_{j<i}\gamma_j$ and weights $b^\top=\sum_i\gamma_i$. Write $c=A\one$, with powers and products of vectors taken componentwise. For scalar stage columns $u_1,\ldots,u_m$ put
+\begin{equation}
+ t_m(u_1,\ldots,u_m)=
+ \sum_{1\le i_1\le\cdots\le i_m\le s}
+ \frac{\prod_{j=1}^m(\gamma_{i_j}u_j)}{\prod_{i=1}^s k_i!},
+ \qquad k_i=\#\{j:i_j=i\}.
+\end{equation}
+Arguments are chronological, earliest first. Prefix tensors $T_i$ use the same sum over indices strictly below $i$. Empty words have value one.
+\panel{\textbf{Corollary 2.} Under the hypotheses of Theorem 1 with $p\ge7$, all three extra tests of [4, Theorem 7] follow automatically.
+\[
+ \begin{aligned}
+ t_5(\one,\one,c,\one,c)&=1/280,\\
+ t_4(\one,c,\one,c^2)&=1/84,\\
+ t_4(\one,c,\one,Ac)&=1/168 .
+ \end{aligned}
+\]}
+\sub{A triangular system that reads out a word}
+Use the direct product of the additive plane with the group of lower unitriangular $(m+1)$-by-$(m+1)$ matrices. Start at $(0,0,I)$ and set
+\[
+  \dot x=1,\quad \dot y=x,\qquad
+  \dot H=M(x,y)H,\quad
+  M(x,y)=\sum_{j=1}^{m} f_j(x,y)E_{j+1,j}.
+\]
+Here $E_{ij}$ is a matrix unit. Choose $f_j$ from $1,x,x^2,y$ to encode the successive arguments $\one,c,c^2,Ac$. Before stage $i$ the first two coordinates are exactly $hc_i,h^2(Ac)_i$. Including the factor $h$ in (2), each letter thus contributes $h^{d_j}$ times its stage column, with weight $d_j=1,2,3,3$ respectively.
+\par
+For every listed word the total is seven. The only matrix products reaching entry $(m+1,1)$ take each successive subdiagonal edge exactly once. Expanding each exponential gives the denominator in (6). Hence the numerical entry is exactly $h^7t_m$. In the exact flow $x=t$, $y=t^2/2$. Integrating the chain of entries gives $h^7$ times
+\[
+             \frac{2^{-\#\{j:f_j=y\}}}
+             {\prod_{k=1}^{m}(d_1+\cdots+d_k)} .
+\]
+An $O(h^8)$ difference forces equality. The three denominators before the factor for $y$ are $280,84,84$. This proves the corollary.\done
+
+\topic{05 / ALGEBRA}{A direct identity for ordered coefficients}
+We now give an algebraic route to Corollary 2 independent of the path-space proof. View (6) as an iterated integral along a polygonal path with one coordinate per letter $x$ and stage increments $\gamma_i x$. This follows by partitioning the ordered integration region according to segments, each block of $k$ events on one segment contributing the simplex factor $1/k!$.
+\par
+For a word $v$ and scalar stage columns $x,y$, concatenation is denoted by $vxy$. Let $T(v)$ be the column with entries $T_i(v)$ and write $t(v)$ for the final value.
+\panel{\textbf{Lemma 3 (last two letters).} For every finite list and arbitrary columns,
+\begin{equation}
+ t(vxy)-t(vyx)=b^\top\big(y\odot T(vx)-x\odot T(vy)\big).
+\end{equation}
+The prefix version replaces $b^\top$ by the corresponding row of $A$.}
+\sub{Why the slope stays fixed}
+Use $Z_i(x)=w_ix$ and parametrize each segment by $0\le \theta\le1$. Denote the current iterated integral by $S(v)$. The derivative of $S(vx)$ on segment $i$ is $V_i Z_i(x) S(v)$. Therefore
+\[
+ K_i=Z_i(y) S(vx)-Z_i(x) S(vy)
+\]
+is constant along the segment, as its two derivative terms cancel. The difference $S(vxy)-S(vyx)$ changes by exactly $V_iK_i$. At the incoming endpoint,
+\[
+ K_i=U_iK_{i-1}+ y_i T_i(vx)-x_i T_i(vy),\qquad K_0=0.
+\]
+The previous slope can be evaluated at that same endpoint by constancy. This is precisely scalar Williamson accumulation on the column in (7). Its final output is (7), and truncating the list proves the prefix assertion.\done
+
+\sub{Why the previous rank gaps disappear}
+The determination scheme in [4] uses shuffle products and sums with a fixed first letter. Its two singular patterns at weight seven are $aaabb$ and $aabc$. In the first, (7) compares $aabab$ with $aabba$. In the second it compares $abac$ with $abca$. On the respective null vectors in [4] these differences are $2$ and $-2$. The new rows detect exactly what the earlier equations left free. For the third test the letter of weight three changes from $c^2$ to $Ac$.
+\par
+It remains to show that classical conditions determine the right side. A stage need not have the order of the final method. The following induction preserves the full prefix expressions until the final evaluation.
+
+\topic{06 / ALGEBRA}{Why the reconstruction works at every length}
+\sub{Uniqueness from shuffles and swaps}
+For a fixed multiset of $m\ge2$ letters, suppose two assignments agree on the right sides of (7) and on all proper shuffle sums. A shuffle sum adds the coefficients of all order-preserving interleavings of two nonempty words, counting multiplicities. For iterated integrals it equals the product of the shorter integrals, by dividing the product of simplices into ordered regions.
+\par
+Form a noncommutative homogeneous polynomial $P$ with the differences as coefficients, zero on other multisets. Let $\Delta$ be multiplicative with $\Delta x=x\otimes1+1\otimes x$ on letters. The coefficients on two nonempty words in $\Delta P$ are precisely the zero shuffle sums. Thus $\Delta P=P\otimes1+1\otimes P$.
+\par
+Write $N(w)=|w|w$ and $S(w)=(-1)^{|w|}\operatorname{rev}(w)$. With $\mu$ denoting concatenation, set $D=\mu(N\otimes S)\Delta$. Then $D(P)=mP$. On a letter $D(x)=x$, and on a nonempty word $w$,
+\[
+            D(xw)=xD(w)-D(w)x.
+\]
+Indeed $\mu(\mathrm{id}\otimes S)\Delta(w)=0$ for nonempty $w$, by splitting the unshuffles according to the final letter, whose two placements cancel. Expanding $\Delta(xw)$ now gives the recurrence. Thus $D$ is a right-nested commutator on words. Its innermost bracket changes sign upon swapping the last two letters. The differences in $P$ are symmetric there by (7), so $D(P)=0$, whence $P=0$.
+
+\sub{Reduction to ordinary trees}
+A classical stage letter is a product $u=\prod_j A u_j$, starting with the empty product $\one$. Its weight is one plus the sum of child weights. Its elementary output is $b^\top u$. These definitions use unscaled trees. For the exact model replace $A$ by integration up to $t$ and $b^\top$ by integration up to one. Classical order $p$ matches each such output through weight $p$. To see this, give each node a zero-initialized variable with derivative equal to the product of its children's variables. Its numerical and exact outputs equal $h^{\rm weight}$ times the respective tree values.
+\par
+Induct on word length, starting with $t(u)=b^\top u$. Each shorter word is a homogeneous polynomial in elementary outputs. At any prefix the same polynomial holds with root rows replaced by that prefix row. Thus multiplying a shorter prefix polynomial by a stage letter and applying $b^\top$ grafts its forest of factors beneath a root, exactly as needed in (7). Shuffle products multiply forests. All right sides have the total weight of the word. The full-column-rank linear system just proved has a fixed rational left inverse, so it gives the required polynomial at the next length, also for every prefix. The exact model satisfies the same identities by differentiation and integration. Classical order therefore forces all these word values through weight $p$, proving Corollary 2 again.\done
+\topic{07 / EXPERIMENT}{What the search recovered}
+\sub{Locating the obstruction}
+We enumerated multisets of rooted-tree letters by weight and formed the homogeneous shuffle and fixed-first-letter rows described in [4]. Elimination used exact rational arithmetic. The table counts free coordinates in each weight's linear systems, treating lower-weight expressions as given. A free coordinate need not be attainable by a method.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Weight & Words & Shuffles only & With first-letter rows & Shuffles with (7)\\
+\midrule
+1--6 & 151 & 77 & 0 & 0\\
+7 & 262 & 124 & 3 & 0\\
+8 & 727 & 320 & 13 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+At weight one the last column uses the ordinary output directly. Up to weight six the numbers are summed. The implementation and first output were hashed before comparing the exceptional families with [4]. The count of three, the earlier strategy and the target weight were already known. The elimination selected different free coordinates in the same three families. This is a partial holdout. The hashes alone establish no chronology.
+
+\sub{Searching within a proposed class}
+After deriving the slope idea, we restricted the search to transpositions versus differences of two sums of the form $b^\top(y\odot T(vx))$. With five sample lists per length, exactly one candidate survived at each length two, three and four, among $2$, $90$ and $3312$ candidates respectively. On 192 fresh rational cases of lengths five through twelve, (7) held in all cases. Both sides vanished in 18. Reversing the sign failed 174 times and changing the last carry coefficient on one side failed 154 times.
+\par
+We generated classical moment polynomials for 1140 nonempty words through weight eight. Direct expansion on 20 lists agreed in 22\,800 comparisons. Reversing the word changed 11\,808 values. Elimination also produced 176 nonzero consistency polynomials, counted with repetitions. Treating elementary outputs as algebraically free had initially failed. Those relations vanished on each list and on the continuous model, as required by the construction.
+
+\sub{Reusing a previously repaired operator}
+Take upper unitriangular matrices of size six and $F(G)=X+G_{12}W$ from the identity. Only the first superdiagonal of $X,W$ is nonzero, with entries $(1,1,1,1,1)$ and $(0,2,-1,3,-2)$. The exact flow has $G_{12}=t$ and degree at most ten. Each superdiagonal of index $k$ in the auxiliary path scales as $\lambda^k$, so direct integration of its coefficients gives an exact check. Four lists at eleven rational step sizes matched the lifted carry and endpoint at every stage.
+\par
+Following the multiplication-side check in [4] on a different matrix system, we used its fourth-order example (M4). The frozen repaired extrapolator on an irregular grid found leading local error degree five. Right multiplication against the same reference flow gave degree three. Its predecessor estimated degree one for both. Direct polynomial arithmetic confirmed both leading matrices. The grid and candidate powers were supplied. This checks reuse in error detection only.
+
+\topic{08 / FORMAL RESULT}{The exact theorems checked in Lean}
+The formal development uses Lean 4.19.0 and mathlib. It proves an analytical version of the order-transfer implication, including the construction that was a hypothesis in the first draft's stage lemma. No ordered-tree criterion or numerical evidence is an input.
+
+\sub{The premise}
+Let $s,p$ be natural numbers and $U,V$ be sequences of real scalars. Only indices $0$ to $s-1$ are read. Lean index zero corresponds to stage one in (1). The predicate \textsf{W.Ordinary} means that for every finite-dimensional normed real space, field $f$ smooth at $x(0)$ and local solution $x$ of $\dot x=f(x)$, the actual recurrence (1) satisfies
+\[
+  \exists C\ge0,\ \exists b>0,\ \forall h\in[0,b],\quad
+  \|r_s(h)-x(h)\|\le C h^{p+1},\qquad r_0=x(0).
+\]
+Here smoothness at a point means \textsf{ContDiffAt} of order infinity. Each finite differentiability order may use a different neighborhood. Page 10 explains the connection to classical smooth test fields. Lean proves equivalence with derivative matching through $p$ in \textsf{W.ordinary\_iff}.
+
+\panel{\textbf{Local theorem.} In a complete normed unital real algebra $\mathcal A$, let $F:\mathcal A\to\mathcal A$ be smooth at $a$ and let $Y$ solve $Y'=F(Y)Y$ near zero with $Y(0)=a$. Under the premise above, \textsf{W.local\_order} proves the same error bound for (2) and $Y$. The constants may depend on the field and the initial state.}
+\sub{Global and vector versions}
+Let $\Psi_h$ be one step of (2) with the carry reset to zero. In finite dimensions, for $p>0$, $T\ge0$, globally smooth ambient $F$ and a smooth curve $Y$ on $\R$ satisfying the equation near $[0,T]$, \textsf{W.global\_order} proves
+\[
+  \exists K\ge0,\ \exists \delta>0,\ \forall h\in[0,\delta],\
+  \forall n\in\mathbb N,\quad nh\le T\ \Longrightarrow\
+  \|\Psi_h^n(Y(0))-Y(nh)\|\le Kh^p .
+\]
+For a normed real space $E$ with a compatible bounded left action of $\mathcal A$, the update becomes $Y_i=\exp(V_iZ_i)\cdot Y_{i-1}$, with $F:E\to\mathcal A$. The theorem \textsf{W.actionJet} gives the local derivative identities. Theorem \textsf{W.action\_global} proves the global bound when $E$ is finite dimensional. The proof reduces the action to the algebra via $B\mapsto B\cdot a$ and the auxiliary equation $\dot B=F(B\cdot a)B$ starting at one.
+
+\sub{Boundary of the formal result}
+Matrices with an operator norm are covered by the algebra statement. Applying it to a field given only on a matrix subgroup requires a smooth extension argument. The intrinsic proof on an arbitrary finite-dimensional Lie group on pages 2--3 remains a written argument. The Lean project does not build that general manifold theory.
+
+\topic{09 / PROOF AUDIT}{How the formal proof closes the analytic steps}
+\sub{Constructing the path without assuming the two identities}
+In \textsf{Path.lean} set $E=C([0,1],\mathcal A)$ and let $J:E\to E$ be integration from zero to the auxiliary parameter. Lean constructs $J$ as a bounded linear operator with norm at most one. For $r\in E$ define
+\[
+    Q_r(g)=g-J(gr), \qquad g_r=Q_r^{-1}(\one).
+\]
+At $r=0$, $Q_0$ is the identity and $g_0$ is the constant unit. Invertibility of both $Q_r$ and $g_r$ holds in a neighborhood of zero by openness of the unit groups. Smooth inversion gives smooth dependence there. Lean uses a total inverse function but proves the necessary invertibility before using either cancellation law.
+\par
+The fundamental theorem of calculus gives $g'_r=g_rr$ in the interior, with $g_r(0)=1$. In \textsf{Transport.lean}, the curve $\exp(\lambda vz)g_r(\lambda)$ has the same initial value and solves the shifted integral equation. Invertibility gives uniqueness. Multiplying by the updated path and using that $z$ commutes with its own exponential proves the fixed-direction identity. Only nearby admissible paths are used. In \textsf{Main.lean}, each finite collection of stages stays in this neighborhood for sufficiently small $h$.
+
+\sub{Projecting the exact flow}
+The library's Picard--Lindelöf theorem supplies a local solution of the lifted field. Differentiating the straight-line identity at $v=0$ gives the required derivative of the endpoint map. Thus the projected solution solves the original equation. Matching its derivatives with those of any given solution uses the ODE and induction. This avoids assuming that an arbitrarily chosen exact trajectory has an exact lift.
+
+\sub{The finite-dimensional reduction}
+The formal proof spans the derivatives through order $p$ of the exact trajectory and stage \emph{positions}. Projected carries are compared directly and need no extra generators. The span has dimension at most $(s+2)(p+1)$. A bounded projection onto it exists by Hahn--Banach. The projected problem is fixed as $h$ varies. Lean checks the chain rule for matching derivatives, the restricted solution and the projected stage recurrence separately.
+
+\sub{From one step to the full interval}
+On a closed ball containing the exact trajectory with a margin of one, the derivative of the step with respect to the initial state is the identity at $h=0$. Bounding its step derivative gives a Lipschitz bound $1+Lh$. A uniform Taylor bound on the time--step rectangle gives a defect $Ch^{p+1}$. In \textsf{Global.lean}, induction gives
+\[
+ e_n\le (nh)C\exp(Lnh)h^p\le K h^p,\qquad K=TC\exp(LT).
+\]
+Choosing $h\le\min(1,(K+1)^{-1})$ ensures that the preceding numerical state stays inside the ball throughout the induction.
+
+\topic{10 / ADVERSARIAL REVIEW}{Attempts to break the argument}
+\sub{Could the premise be stronger than ordinary classical order?}
+It is enough to test smooth polynomial fields in each finite dimension. Given a field smooth at the starting point in the Lean sense, take its Taylor polynomial through degree $p$ there. Its derivatives agree with those of the field through that degree. Repeated differentiation of the ODE determines the solution derivatives through $p$ from this data. In (1), the factor $h$ similarly makes the stage derivatives through $p$ depend only on derivatives of the field through $p-1$ when $p\ge1$. Thus the classical test with the polynomial transfers to the original field by Taylor's theorem. This comparison with textbook conventions is a written observation. The equivalence of the two error predicates used internally is machine checked.
+\sub{Could the ambient equation change the subgroup method?}
+For an embedded matrix Lie group take a smooth $\g$-valued extension of $F$ near a compact solution segment. In submanifold charts extend constantly in the normal coordinates and combine by a partition of unity. A cutoff gives a smooth ambient field agreeing on a neighborhood of the segment in the subgroup. Similarly extend the given ambient trajectory smoothly in time outside a slightly larger segment. The theorem only asks for the equation near $[0,T]$.
+\par
+For small $h$, uniform convergence places all numerical step starts in that neighborhood. Each finite internal stage tends to its step start uniformly there, by continuity and compactness on a smaller tube. Induction now shows that the extended and original algorithms agree. The carry is algebra-valued by linearity and its exponential stays in the subgroup. This reasoning is external to Lean. The intrinsic path argument avoids the extension.
+
+\sub{Did the tests distinguish plausible mistakes?}
+\begin{center}\small
+\begin{tabular}{@{}p{.46\linewidth}p{.47\linewidth}@{}}
+\toprule
+Deliberate change & Outcome\\
+\midrule
+Multiply exponentials on the right & Stage proof fails. Matrix local error shifts from degree five to three.\\
+Subtract the fresh field contribution & Stage correspondence no longer type-checks.\\
+Promote Euler from order one to two & Proof fails. A separate Lean theorem disproves order two via $x'=x$.\\
+Demand one extra order in the conclusion & The local transfer proof fails to type-check.\\
+\bottomrule
+\end{tabular}
+\end{center}
+A broken proof under a mutation by itself does not disprove the changed theorem. The Euler counterexample and polynomial matrix calculation are separate evidence. The checks also cover zero coefficients, repeated stage data and negative increments. No actual seventh-order coefficient list is assumed or constructed by these checks.
+
+\topic{11 / PRIOR WORK}{Prior work and scope}
+\sub{The closest earlier results located}
+Bazavov [1] proposed the recurrence and conjectured automatic order transfer. His later paper [2] studies the classical structure. Lystad [3] proves an all-stage result at order three, including Lean verification of finite coefficient identities. The candidate preprint [4] gives a written proof through six and a conditional extension at seven. Its three tests motivated the calculations here. The principal analytical proof uses neither their sufficiency nor the correctness of that preprint.
+\par
+The endpoint construction has substantial precedent. Terng and Thorbergsson [5] studied the parallel transport map in a Riemannian setting. Morimoto [6,7] treats connected Lie groups, describing the map and its horizontal directions. With the convention in [7, Section 3], the gauge path $g_r^{-1}$ sends zero to $r$, and its adjoint action on constant paths gives precisely the directions in (3). The geometric construction should be credited accordingly.
+\panel{\textbf{Candidate contribution.} Using the invariance of the single stored direction to intertwine the complete Williamson recurrence with the classical method at every stage gives the all-order implication. The accompanying formalization proves the analytic transfer theorem for the ambient algebra and linear-action formulations.}
+\sub{Scope and disclosure}
+We make no priority claim. OpenAI ChatGPT and Codex developed the mathematical argument, formalization, code and tests and assisted with writing and review. The earlier discovery operator contributed to the matrix diagnostic. No comparative advantage is established. This preprint has not undergone independent peer review.
+\sub{References}
+{\small
+[1] A. Bazavov. Commutator-free Lie group methods with minimum storage requirements and reuse of exponentials. \emph{BIT Numer. Math.} \textbf{62} (2022), 745--771. \href{https://doi.org/10.1007/s10543-021-00892-x}{DOI 10.1007/s10543-021-00892-x}.\par
+[2] A. Bazavov. 2N-storage Runge--Kutta methods: Order conditions, general properties and some analytic solutions. \emph{BIT Numer. Math.} \textbf{66} (2026), 38. \href{https://doi.org/10.1007/s10543-026-01139-3}{DOI 10.1007/s10543-026-01139-3}.\par
+[3] T. A. Lystad. All-stage order-three transfer for Williamson 2N-storage Runge--Kutta methods. Preprint, version 1.0.1 (2026). \href{https://doi.org/10.5281/zenodo.21764741}{DOI 10.5281/zenodo.21764741}.\par
+[4] Anonymous. Order transfer through six for Williamson low-storage Runge--Kutta methods. Candidate preprint, 20 October 2026. \href{https://doi.org/10.5281/zenodo.23501588}{DOI 10.5281/zenodo.23501588}. \href{https://github.com/ipitchford/williamson-order-transfer/blob/main/paper.md}{Manuscript and Theorem 7}.\par
+[5] C.-L. Terng and G. Thorbergsson. Submanifold geometry in symmetric spaces. \emph{J. Differential Geom.} \textbf{42} (1995), 665--718. \href{https://doi.org/10.4310/jdg/1214457552}{DOI 10.4310/jdg/1214457552}.\par
+[6] M. Morimoto. The parallel transport map over affine symmetric space. \emph{J. Geom. Anal.} \textbf{35} (2025), 342. See Theorem 6.6. \href{https://doi.org/10.1007/s12220-025-02172-4}{DOI 10.1007/s12220-025-02172-4}.\par
+[7] M. Morimoto. The parallel transport map over reductive homogeneous space. \emph{Ann. Global Anal. Geom.} \textbf{69} (2026), 13. See Section 3. \href{https://doi.org/10.1007/s10455-026-10038-3}{DOI 10.1007/s10455-026-10038-3}.\par
+}
+\end{document}

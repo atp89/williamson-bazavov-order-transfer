@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: Order transfer for two-register exponential Runge–Kutta methods
+  description: Assume the additive two-register recurrence has local order p for every smooth finite-dimensional
+    real test problem with a supplied solution. The same coefficients transfer to left exponential
+    updates in a complete real normed algebra and to bounded module actions. Global estimates hold
+    under additional finite-dimensional and smoothness hypotheses.
+  authors:
+  - Amos Poznanski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Amos Poznanski
+classification:
+  arxiv:
+  - math.NA
+  msc2020:
+  - 65L06
+sources:
+- title: Order transfer for Williamson methods on Lie groups
+  authors:
+  - Amos Poznanski
+  type: paper
+  location: paper.pdf in this repository
+  relationship: formalizes
+  license: Apache-2.0
+  author_endorsement: participated
+  note: Companion manuscript dated 14 December 2026. The algebra equation is y′ = F(y)y. The action
+    version uses a bounded left action. The statements assume exact solutions and ordinary order.
+    The intrinsic Lie-group argument, smooth extensions from subgroups and the separate weight-seven
+    computations lie outside these four targets.
+- title: Commutator-free Lie group methods with minimum storage requirements and reuse of exponentials
+  authors:
+  - A. Bazavov
+  type: paper
+  id: https://doi.org/10.1007/s10543-021-00892-x
+  location: https://doi.org/10.1007/s10543-021-00892-x
+  relationship: background
+  license: unknown
+  note: Source of the question and terminology. No endorsement is claimed.
+related_formalizations: []
+status:
+  scope: The algebra equation is y′ = F(y)y. The action version uses a bounded left action. The statements
+    assume exact solutions and ordinary order. The intrinsic Lie-group argument, smooth extensions
+    from subgroups and the separate weight-seven computations lie outside these four targets. The
+    counts refer to Solution. The independent Challenge uses one placeholder per target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI Codex
+    framework: Lean 4 and Mathlib
+    tool_setup: Interactive research, symbolic calculations with Python, Lean tactics and compiler
+      feedback.
+    prompting_notes: Explore the proposed structure, test examples, construct the proof and audit
+      its scope.
+  spend_usd: not tracked
+  notes: OpenAI ChatGPT and Codex assisted substantially with the mathematical arguments, computations,
+    Lean proofs, checks and writing. Amos Poznanski directed the research. Specific model versions
+    for the earlier work were not consistently recorded.
+fidelity:
+  divergences: The algebra equation is y′ = F(y)y. The action version uses a bounded left action.
+    The statements assume exact solutions and ordinary order. The intrinsic Lie-group argument, smooth
+    extensions from subgroups and the separate weight-seven computations lie outside these four targets.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Internal comparison of the theorem statements with the manuscript and local Lean compilation.
+    No independent peer review or priority determination is claimed.
+alignment:
+  namespace: W
+  statements:
+  - source: Page 8, algebra case
+    lean: W.local_order
+    module: Solution
+    status: proved
+    note: Local error bound in a complete real normed algebra.
+  - source: Page 8, global case
+    lean: W.global_order
+    module: Solution
+    status: proved
+    note: Global error bound in finite dimensions for positive p.
+  - source: Page 8, action case
+    lean: W.actionJet
+    module: Solution
+    status: proved
+    note: Agreement through derivative p at time zero.
+  - source: Page 8, global action case
+    lean: W.action_global
+    module: Solution
+    status: proved
+    note: Global error bound for finite-dimensional state space.
+acknowledgements: Lean and Mathlib contributors, the Palomar template authors, and the authors cited
+  in the companion manuscript.
